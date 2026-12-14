@@ -225,7 +225,7 @@ def draw(scene, c):
 def render(scene, s_text, out):
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(s); c.set_antialias(cairo.ANTIALIAS_BEST)
     draw(scene, c)
-    if scene not in ('title', 'end'): caption(c, s_text)
+    if scene not in ('title', 'end') and not os.environ.get('NO_CAPTION'): caption(c, s_text)
     s.write_to_png(out)
 
 def main():

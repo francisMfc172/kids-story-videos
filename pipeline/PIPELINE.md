@@ -8,9 +8,9 @@ Each day produces four videos:
 | Video | Format | Voice | Who uploads |
 |---|---|---|---|
 | Morning kids' story | Normal 16:9 video, 3–5 min | `af_heart`, speed 0.85 | Lusayo, ~06:30 |
-| Morning news (top 3 viral) | Normal 16:9 video, 2–3 min | `bm_george`, speed 1.0 | Lusayo, ~07:00 |
+| Morning news (top 3 viral) | **YouTube Short**, 1080x1920, under 175 s | `bm_george`, speed 1.0 | Lusayo, ~07:00 |
 | Bedtime kids' story | **YouTube Short**, 1080x1920, under 175 s | `af_heart`, speed 0.82 | **Claude, automatically**, public at 18:30 |
-| Evening news (top 3 viral) | Normal 16:9 video, 2–3 min | `bm_george`, speed 1.0 | Lusayo, ~19:00 |
+| Evening news (top 3 viral) | **YouTube Short**, 1080x1920, under 175 s | `bm_george`, speed 1.0 | Lusayo, ~19:00 |
 
 Windsor.ai's free plan allows **one YouTube upload per day** (resets at midnight Pacific Time), so only the bedtime Short is uploaded automatically. If that upload is refused for the daily limit, send the Short to Lusayo to upload instead.
 
@@ -33,7 +33,7 @@ Work in a fresh folder per video, e.g. `/home/claude/work/<slug>/`.
 4. **Render**: `python3 pipeline/render.py <workdir> <out.mp4>` with environment variables:
    - Morning story: `SCENES=<scene file> MUSIC=pipeline/music_news.py MUSIC_VOL=0.07`
    - Bedtime Short: `SCENES=<scene file> MUSIC=pipeline/music.py MUSIC_VOL=0.13 TIMING=0.8,0.5,0.9,3.0,0.5 VERTICAL_TITLE="<Story title>"`. Must finish under 175 s (keep the story to about 300 words).
-   - News: `NEWS_DATE="<Weekday, D Month YYYY>" SCENES=<scene file> MUSIC=pipeline/music_news.py MUSIC_VOL=0.10 TIMING=0.5,0.35,0.6,3.0,0.4 TITLE_GAP=0.8`
+   - News Short: `NEWS_DATE="<Weekday, D Month YYYY>" SCENES=<scene file> MUSIC=pipeline/music_news.py MUSIC_VOL=0.10 TIMING=0.5,0.35,0.6,3.0,0.4 TITLE_GAP=0.8 VSTYLE=news VERTICAL_TITLE="Today's Top 3 Viral Stories"`. Must finish under 175 s: keep the script to about 300 words (roughly 90 words per story).
 5. Check 3–4 stills from the finished MP4 (`ffmpeg -ss T -i out.mp4 -frames:v 1`) before delivering.
 6. Copy the MP4 into `videos/` with a lowercase dashed name (e.g. `2026-12-15-bedtime-<slug>.mp4`), commit and push (`git -c push.negotiate=true push origin main`). Public link: `https://raw.githubusercontent.com/francisMfc172/kids-story-videos/main/videos/<file>`.
 
@@ -58,6 +58,8 @@ Bedtime Short (Claude uploads with `youtube_upload_video`):
 - `made_for_kids: true`, `privacy_status: private`, `publish_at: <today>T18:30:00+02:00`, `category_id: "1"`
 - Title: `<Story title> 🌙 | Bedtime Story for Kids #Shorts`
 - Description: 2–3 calm sentences about the story + `#Shorts #bedtimestory #kidsstories`.
+
+News Shorts: title ends with `#Shorts`; description ends with `#Shorts #viralnews #news`.
 
 For the three videos Lusayo uploads, send each MP4 with `SendUserFile`, and give for each one: when to post it, the exact title, description, tags, the audience setting (**"Yes, it's made for kids"** for the morning story, **"No, it's not made for kids"** for news), and category.
 

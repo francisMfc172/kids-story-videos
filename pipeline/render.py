@@ -21,7 +21,7 @@ os.makedirs(f"{wd}/clips", exist_ok=True)
 VT = os.environ.get('VERTICAL_TITLE')
 if VT:  # YouTube Short: landscape scenes without captions -> 1080x1920 frames
     subprocess.run(["python3", SCENES, f"{wd}/chunks.json", f"{wd}/frames_land"], check=True, env=dict(os.environ, NO_CAPTION="1"))
-    subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "vertical.py"), f"{wd}/chunks.json", f"{wd}/frames_land", f"{wd}/frames", VT], check=True)
+    subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "vertical.py"), f"{wd}/chunks.json", f"{wd}/frames_land", f"{wd}/frames", VT], check=True, env=os.environ)
 else:
     subprocess.run(["python3", SCENES, f"{wd}/chunks.json", f"{wd}/frames"], check=True)
 lst = open(f"{wd}/clips/list.txt", "w")
